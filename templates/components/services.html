@@ -1,0 +1,186 @@
+<section id="services">
+
+    <div class="services-header reveal">
+
+        <div>
+
+            <div class="section-eyebrow">
+                {% if service_section and service_section.eyebrow %}
+                    {{ service_section.eyebrow }}
+                {% else %}
+                    What We Do
+                {% endif %}
+            </div>
+
+            <h2 class="section-title">
+
+                {% if service_section and service_section.title %}
+                    {{ service_section.title }}
+                {% else %}
+                    Complete
+                {% endif %}
+
+                <br>
+
+                <span class="italic">
+
+                    {% if service_section and service_section.highlight_title %}
+                        {{ service_section.highlight_title }}
+                    {% else %}
+                        Interior Solutions
+                    {% endif %}
+
+                </span>
+
+            </h2>
+
+        </div>
+
+        <a class="btn-outline"
+
+        {% if service_section and service_section.button_link %}
+            href="{{ service_section.button_link }}"
+        {% else %}
+            href="#contact"
+        {% endif %}
+        >
+
+            {% if service_section and service_section.button_text %}
+                {{ service_section.button_text }}
+            {% else %}
+                Start a Project
+            {% endif %}
+
+        </a>
+
+    </div>
+
+
+    <div class="services-grid reveal" style="transition-delay:.15s">
+
+    {% if services %}
+
+        {% for service in services %}
+
+        <div class="service-card">
+
+            <div class="service-num">
+
+                {{ service.order|stringformat:"02d" }}
+
+            </div>
+
+            <div class="service-icon">
+
+                {% if service.icon %}
+
+                    <img src="{{ service.icon.url }}"
+                         alt="{{ service.title }}">
+
+                {% else %}
+
+                    🪑
+
+                {% endif %}
+
+            </div>
+
+            <div class="service-name">
+
+                {% if service.title %}
+                    {{ service.title }}
+                {% else %}
+                    Custom Furniture
+                {% endif %}
+
+            </div>
+
+            <p class="service-desc">
+
+                {% if service.short_description %}
+                    {{ service.short_description }}
+                {% else %}
+                    Bespoke pieces crafted to your exact measurements, style and material preference.
+                {% endif %}
+
+            </p>
+
+            <div class="service-arrow">
+
+                →
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <!-- Default 6 Cards -->
+
+        <div class="service-card">
+            <div class="service-num">01</div>
+            <div class="service-icon">🪑</div>
+            <div class="service-name">Custom Furniture</div>
+            <p class="service-desc">
+                Bespoke pieces crafted to your exact measurements, style and material preference.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-num">02</div>
+            <div class="service-icon">🏗️</div>
+            <div class="service-name">Turn-key Projects</div>
+            <p class="service-desc">
+                Complete interior execution from flooring to ceiling.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-num">03</div>
+            <div class="service-icon">🔨</div>
+            <div class="service-name">Carpentry & Joinery</div>
+            <p class="service-desc">
+                Expert woodworking for residential and commercial projects.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-num">04</div>
+            <div class="service-icon">🛏️</div>
+            <div class="service-name">Bedroom Interiors</div>
+            <p class="service-desc">
+                Custom wardrobes, beds and dressing units.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-num">05</div>
+            <div class="service-icon">🍽️</div>
+            <div class="service-name">Modular Kitchens</div>
+            <p class="service-desc">
+                Functional kitchens with smart storage.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-num">06</div>
+            <div class="service-icon">🏢</div>
+            <div class="service-name">Commercial Spaces</div>
+            <p class="service-desc">
+                Office, retail and hospitality interior solutions.
+            </p>
+            <div class="service-arrow">→</div>
+        </div>
+
+    {% endif %}
+
+    </div>
+
+</section>

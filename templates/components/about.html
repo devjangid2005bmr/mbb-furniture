@@ -1,0 +1,85 @@
+<section id="about">
+
+<div class="about-grid">
+
+<div class="reveal">
+
+<div class="section-eyebrow">
+    {{ about.section_eyebrow }}
+</div>
+
+<h2 class="section-title">
+    {{ about.title }}
+    <span class="italic">{{ about.highlight_title }}</span>
+</h2>
+
+<p class="about-text">
+    {{ about.about_text }}
+</p>
+
+<p class="about-text" style="margin-top:0">
+    {{ about.aboutnext_text }}
+</p>
+
+<div class="about-features">
+
+{% for feature in about.features.all %}
+
+<div class="about-feat">
+
+<div class="feat-dot"></div>
+
+<div class="feat-text">
+
+<strong>{{ feature.title }}</strong>
+
+{{ feature.description }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="reveal" style="transition-delay:0.2s">
+
+<div class="about-visual">
+
+<div class="about-main-img">
+
+    {% if about.about_image %}
+        <img src="{{ about.about_image.url }}" alt="About Image">
+    {% else %}
+        <div class="wood-pattern"></div>
+
+        <div class="about-main-img-text">
+            <div class="big">{{ about.company_name }}</div>
+            <div class="label">{{ about.company_location }}</div>
+        </div>
+    {% endif %}
+
+</div>
+
+<div class="about-badge">
+
+<div class="num">
+{{ about.badge_number }}
+</div>
+
+<div class="label">
+{{ about.badge_label }}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
