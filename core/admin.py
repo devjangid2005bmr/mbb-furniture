@@ -188,3 +188,125 @@ class ServiceDetailAdmin(admin.ModelAdmin):
         return "-"
 
     banner_preview.short_description = "Banner"
+
+
+
+
+
+from django.contrib import admin
+from .models import TeamSection, TeamMember
+
+
+@admin.register(TeamSection)
+class TeamSectionAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "title",
+        "highlight_title",
+        "is_active",
+    )
+
+    list_editable = (
+        "is_active",
+    )
+
+    readonly_fields = (
+        "id",
+    )
+
+    fieldsets = (
+
+        ("Section Heading", {
+            "fields": (
+                "subtitle",
+                "title",
+                "highlight_title",
+            )
+        }),
+
+        ("Settings", {
+            "fields": (
+                "is_active",
+            )
+        }),
+
+    )
+
+    def has_add_permission(self, request):
+        return not TeamSection.objects.exists()
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "display_order",
+        "name",
+        "role",
+        "section",
+        "is_active",
+    )
+
+    list_display_links = (
+        "name",
+    )
+
+    list_editable = (
+        "display_order",
+        "is_active",
+    )
+
+    list_filter = (
+        "section",
+        "is_active",
+    )
+
+    search_fields = (
+        "name",
+        "role",
+        "location",
+    )
+
+    ordering = (
+        "display_order",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+    )
+
+    fieldsets = (
+
+        ("Team Member", {
+            "fields": (
+                "section",
+                "image",
+                "name",
+                "role",
+            )
+        }),
+
+        ("Description", {
+            "fields": (
+                "description",
+                "location",
+            )
+        }),
+
+        ("Display Settings", {
+            "fields": (
+                "display_order",
+                "is_active",
+            )
+        }),
+
+        ("Information", {
+            "classes": ("collapse",),
+            "fields": (
+                "created_at",
+                "updated_at",
+            )
+        }),
+
+    )

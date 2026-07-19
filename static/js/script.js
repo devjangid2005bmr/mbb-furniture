@@ -107,3 +107,86 @@
       });
     });
   });
+
+
+
+
+
+// ===============================
+// OUR STORY SLIDER
+// ===============================
+
+const slides = document.querySelectorAll(".story-slide");
+const dots = document.querySelectorAll(".story-dot");
+
+let currentSlide = 0;
+let autoSlide;
+
+// Agar ek hi slide hai to JS band
+if (slides.length > 1) {
+
+    function showSlide(index) {
+
+        slides.forEach((slide) => {
+            slide.classList.remove("active");
+        });
+
+        dots.forEach((dot) => {
+            dot.classList.remove("active");
+        });
+
+        slides[index].classList.add("active");
+        dots[index].classList.add("active");
+
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+
+        let next = currentSlide + 1;
+
+        if (next >= slides.length) {
+            next = 0;
+        }
+
+        showSlide(next);
+
+    }
+
+    function startSlider() {
+
+        autoSlide = setInterval(nextSlide, 5000);
+
+    }
+
+    function stopSlider() {
+
+        clearInterval(autoSlide);
+
+    }
+
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            stopSlider();
+
+            showSlide(index);
+
+            startSlider();
+
+        });
+
+    });
+
+    const section = document.querySelector("#our-story");
+
+    section.addEventListener("mouseenter", stopSlider);
+
+    section.addEventListener("mouseleave", startSlider);
+
+    showSlide(0);
+
+    startSlider();
+
+}

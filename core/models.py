@@ -166,3 +166,87 @@ class ServiceDetail(models.Model):
 
     def __str__(self):
         return self.service.title
+    
+
+
+
+
+class TeamSection(models.Model):
+    subtitle = models.CharField(
+        max_length=100,
+        default="OUR STORY"
+    )
+
+    title = models.CharField(
+        max_length=200,
+        default="Meet Our"
+    )
+
+    highlight_title = models.CharField(
+        max_length=100,
+        default="Founder"
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    class Meta:
+        verbose_name = "Our Story Section"
+        verbose_name_plural = "Our Story Section"
+
+    def __str__(self):
+        return self.title
+
+
+class TeamMember(models.Model):
+    section = models.ForeignKey(
+        TeamSection,
+        on_delete=models.CASCADE,
+        related_name="members"
+    )
+
+    image = models.ImageField(
+        upload_to="our_story/"
+    )
+
+    name = models.CharField(
+        max_length=150
+    )
+
+    role = models.CharField(
+        max_length=150,
+        default="Founder & Managing Director"
+    )
+
+    description = models.TextField()
+
+    location = models.CharField(
+        max_length=150,
+        default="Ahmedabad, Gujarat"
+    )
+
+    display_order = models.PositiveIntegerField(
+        default=1,
+        help_text="Smaller number shows first."
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+        ordering = ["display_order", "id"]
+        verbose_name = "Team Member"
+        verbose_name_plural = "Team Members"
+
+    def __str__(self):
+        return f"{self.display_order} - {self.name}"

@@ -1,0 +1,154 @@
+<!-- ================= OUR STORY ================= -->
+
+<section id="our-story">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="story-heading">
+
+            <span class="story-subtitle">
+                {% if team_section %}
+                    {{ team_section.subtitle }}
+                {% else %}
+                    OUR STORY
+                {% endif %}
+            </span>
+
+            <h2 class="story-title">
+                {% if team_section %}
+                    {{ team_section.title }}
+                    <span>{{ team_section.highlight_title }}</span>
+                {% else %}
+                    Meet Our <span>Founder</span>
+                {% endif %}
+            </h2>
+
+        </div>
+
+        <!-- Slider -->
+
+<div class="story-slider">
+
+    {% for member in team_members %}
+
+    <div class="story-slide {% if forloop.first %}active{% endif %}">
+
+        <div class="story-card">
+
+            <!-- Image -->
+
+            <div class="story-image">
+                <img src="{{ member.image.url }}" alt="{{ member.name }}">
+            </div>
+
+            <!-- Content -->
+
+            <div class="story-content">
+
+                <span class="story-role">
+                    {{ member.role }}
+                </span>
+
+                <h3 class="story-name">
+                    {{ member.name }}
+                </h3>
+
+                <div class="story-quote">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+
+                <p class="story-description">
+                    {{ member.description }}
+                </p>
+
+                <div class="story-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ member.location }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+
+
+                <!-- Default Content -->
+
+                <div class="story-slide active">
+
+                    <div class="story-card">
+
+                        
+                        <div class="story-content">
+
+                            <span class="story-role">
+                                Founder & Managing Director
+                            </span>
+
+                            <h3 class="story-name">
+                                Madan Barduwa
+                            </h3>
+
+                            <div class="story-quote">
+                                <i class="fa-solid fa-quote-left"></i>
+                            </div>
+
+                            <p class="story-description">
+
+                                At MBB Furniture, we believe furniture is more than
+                                wood and design. Every project reflects our
+                                commitment to quality, trust and timeless
+                                craftsmanship.
+
+                            </p>
+
+                            <div class="story-location">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Ahmedabad, Gujarat
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Navigation Dots -->
+
+        <div class="story-navigation">
+
+            {% if team_members %}
+
+                {% for member in team_members %}
+
+                    <span class="story-dot {% if forloop.first %}active{% endif %}"></span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <span class="story-dot active"></span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>

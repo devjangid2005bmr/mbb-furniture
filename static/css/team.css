@@ -1,0 +1,350 @@
+/*==============================
+OUR STORY
+==============================*/
+
+#our-story{
+    background:#181816;
+    padding:80px 0;
+    min-height:700px;          /* testimonial jaisi height */
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+}
+#our-story .container{
+    max-width:1250px;
+    margin:auto;
+    padding:0 40px;
+}
+
+/* Heading */
+
+.story-heading{
+    text-align:center;
+    text-align:relative;
+   
+    margin-bottom:10px;
+}
+
+.story-subtitle{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:#c79b61;
+    font-size:13px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+}
+
+.story-subtitle::before{
+    content:"";
+    width:45px;
+    height:1px;
+    background:#c79b61;
+}
+
+.story-title{
+    margin-top:10px;
+    font-size:60px;
+    font-family:"Cormorant Garamond",serif;
+    color:#f5ede6;
+    line-height:1.1;
+}
+
+.story-title span{
+    color:#c79b61;
+    font-style:italic;
+}
+
+/* Card */
+.story-slide{
+    display:none;
+}
+
+.story-slide.active{
+    display:block;
+}
+
+
+.story-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:80px;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+/* Left */
+
+.story-image{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:430px;          /* image side ki fixed height */
+}
+
+.story-image img{
+    width:340px;
+    height:340px;
+    border-radius:50%;
+    object-fit:cover;
+    border:8px solid rgba(199,155,97,.18);
+    transition:.4s;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.story-card:hover img{
+    transform:scale(1.03);
+}
+
+/* Right */
+
+.story-content{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    height:430px;          /* image jitni height */
+    max-width:560px;
+}
+.story-role{
+    color:#c79b61;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:15px;
+}
+
+.story-name{
+    font-size:48px;
+    margin:12px 0;
+    color:#fff;
+    font-family:"Cormorant Garamond",serif;
+}
+
+.story-quote{
+    font-size:55px;
+    color:#c79b61;
+    opacity:.35;
+    margin-bottom:10px;
+}
+
+.story-description{
+    font-size:20px;
+    line-height:1.9;
+    color:#ece7e2;
+    font-style:italic;
+    font-family:"Cormorant Garamond",serif;
+    margin-bottom:25px;
+}
+
+.story-location{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#c79b61;
+    font-size:17px;
+}
+
+/* Dots */
+
+.story-navigation{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:55px;
+}
+
+.story-dot{
+    width:9px;
+    height:9px;
+    background:#4b4034;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.story-dot.active{
+    width:28px;
+    border-radius:20px;
+    background:#c79b61;
+}
+
+/*==============================
+Laptop
+==============================*/
+
+@media(max-width:1200px){
+
+.story-card{
+    gap:50px;
+}
+
+.story-title{
+    font-size:54px;
+}
+
+.story-name{
+    font-size:42px;
+}
+
+.story-description{
+    font-size:18px;
+}
+
+.story-image img{
+    width:320px;
+    height:320px;
+}
+
+}
+
+/*==============================
+Tablet
+==============================*/
+
+@media(max-width:992px){
+
+#our-story{
+    min-height:auto;
+    padding:70px 0;
+}
+
+
+
+.story-card{
+    grid-template-columns:1fr;
+    gap:35px;
+}
+
+.story-image,
+.story-content{
+    height:auto;
+}
+
+.story-content{
+    text-align:center;
+    align-items:center;
+    max-width:100%;
+}
+
+.story-location{
+    justify-content:center;
+}
+
+
+.story-image{
+    margin-bottom:10px;
+}
+
+.story-image img{
+    width:280px;
+    height:280px;
+}
+
+.story-title{
+    font-size:46px;
+}
+
+.story-name{
+    font-size:38px;
+}
+
+.story-description{
+    font-size:18px;
+    line-height:1.8;
+}
+
+}
+
+/*==============================
+Mobile
+==============================*/
+
+@media(max-width:576px){
+
+#our-story{
+    padding:60px 0;
+}
+
+#our-story .container{
+    padding:0 18px;
+}
+
+.story-heading{
+    margin-bottom:35px;
+}
+
+.story-subtitle{
+    font-size:11px;
+    letter-spacing:4px;
+}
+
+.story-title{
+    font-size:34px;
+}
+
+.story-card{
+    gap:25px;
+}
+
+.story-image img{
+    width:220px;
+    height:220px;
+}
+
+.story-role{
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.story-name{
+    font-size:28px;
+}
+
+.story-quote{
+    font-size:40px;
+}
+
+.story-description{
+    font-size:16px;
+    line-height:1.7;
+}
+
+.story-location{
+    justify-content:center;
+    font-size:15px;
+}
+
+.story-navigation{
+    margin-top:35px;
+}
+
+}
+
+/*==============================
+Extra Small Phones
+==============================*/
+
+@media(max-width:360px){
+
+.story-title{
+    font-size:28px;
+}
+
+.story-image img{
+    width:180px;
+    height:180px;
+}
+
+.story-name{
+    font-size:24px;
+}
+
+.story-description{
+    font-size:15px;
+}
+
+.story-subtitle{
+    letter-spacing:3px;
+    font-size:10px;
+}
+
+}
