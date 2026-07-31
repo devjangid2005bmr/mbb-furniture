@@ -7,9 +7,11 @@
     <title>{% block title %}MBB Furniture{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/about.css' %}">
     <link rel="stylesheet" href="{% static 'css/services.css' %}">
-    <link rel="stylesheet" href="{% static 'css/team.css' %}">
+
+
+    {% block extra_css %}{% endblock %}
+
 
 
 
@@ -18,16 +20,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-</head>
-<body>
-
-
-
-
+{% include "components/navbar.html" %}
 {% block content %}{% endblock %}
 
-
+{% include 'components/footer.html' %}
 <script src="{% static 'js/script.js' %}"></script>
-
+{% block extra_js %}{% endblock %}
 </body>
 </html>
+

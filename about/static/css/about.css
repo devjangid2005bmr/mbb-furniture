@@ -1,0 +1,81 @@
+/* ======================================================
+
+ABOUT PAGE
+
+MBB Furniture
+
+====================================================== */
+
+:root{
+
+    --section-space:140px;
+
+}
+
+/* section spacing */
+
+.about-section{
+
+    padding:var(--section-space) 0;
+
+}
+
+/* common container */
+
+.about-container{
+
+    width:min(1400px,90%);
+
+    margin:auto;
+
+}
+
+/* section heading */
+
+.about-heading{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.about-subtitle{
+
+    color:var(--oak);
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:12px;
+
+}
+
+.about-title{
+
+    margin-top:20px;
+
+    font-size:54px;
+
+}
+
+/* reveal animation */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(70px);
+
+    transition:.8s ease;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:none;
+
+}

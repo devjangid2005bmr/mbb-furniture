@@ -35,6 +35,19 @@
     gap:2px;
 }
 
+#btn-outline{
+    background:rgb(111, 50, 0);
+    border:1px solid rgba(184,147,90,.12);
+    padding: 5px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.4s ease;
+    display:block;
+    text-decoration:none;
+    color:inherit;
+}
+
 /* ===========================
    CARD
 =========================== */

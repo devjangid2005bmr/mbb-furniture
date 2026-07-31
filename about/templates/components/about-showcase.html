@@ -1,0 +1,843 @@
+{% load static %}
+
+<section class="about-showcase" id="about-showcase">
+
+    <div class="showcase-shell">
+
+
+        <!-- =====================================================
+             TOP SECTION NAVIGATION
+             Leaders / Team / Workplace
+        ====================================================== -->
+
+        <div class="showcase-tabs">
+
+            {% if leaders_section %}
+                <button
+                    class="showcase-tab active"
+                    type="button"
+                    data-showcase-tab="leaders">
+
+                    <span class="tab-number">01</span>
+                    <span class="tab-name">Our Leaders</span>
+
+                </button>
+            {% endif %}
+
+
+            {% if team_section %}
+                <button
+                    class="showcase-tab {% if not leaders_section %}active{% endif %}"
+                    type="button"
+                    data-showcase-tab="team">
+
+                    <span class="tab-number">02</span>
+                    <span class="tab-name">Our Team</span>
+
+                </button>
+            {% endif %}
+
+
+            {% if workplace_section %}
+                <button
+                    class="showcase-tab {% if not leaders_section and not team_section %}active{% endif %}"
+                    type="button"
+                    data-showcase-tab="workplace">
+
+                    <span class="tab-number">03</span>
+                    <span class="tab-name">Our Workplace</span>
+
+                </button>
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- =====================================================
+             01 — OUR LEADERS
+        ====================================================== -->
+
+        {% if leaders_section %}
+
+        <div
+            class="showcase-panel active"
+            data-showcase-panel="leaders">
+
+
+            <!-- ================= HEADING ================= -->
+
+            <header class="showcase-heading">
+
+                {% if leaders_section.eyebrow %}
+                    <div class="showcase-eyebrow">
+                        {{ leaders_section.eyebrow }}
+                    </div>
+                {% endif %}
+
+
+                <h2 class="showcase-title">
+
+                    {{ leaders_section.title }}
+
+                    {% if leaders_section.highlight_title %}
+                        <span>
+                            {{ leaders_section.highlight_title }}
+                        </span>
+                    {% endif %}
+
+                </h2>
+
+
+                {% if leaders_section.description %}
+                    <p class="showcase-description">
+                        {{ leaders_section.description }}
+                    </p>
+                {% endif %}
+
+            </header>
+
+
+
+            <!-- ================= CAROUSEL ================= -->
+
+            <div
+                class="premium-carousel leaders-carousel"
+                data-carousel
+                data-autoplay="true"
+                data-interval="6500">
+
+
+                <!-- TRACK VIEWPORT -->
+
+                <div class="carousel-viewport">
+
+                    <div class="carousel-track">
+
+
+                        {% for slide in leaders_slides %}
+
+                        <div
+                            class="carousel-slide leader-slide {% if forloop.first %}active{% endif %}"
+                            data-slide>
+
+
+                            <div class="leaders-stage">
+
+
+                                {% for leader in slide %}
+
+                                <article
+                                    class="leader-card leader-position-{{ forloop.counter }}">
+
+
+                                    <!-- IMAGE -->
+
+                                    <div class="leader-image">
+
+                                        {% if leader.image %}
+
+                                            <img
+                                                src="{{ leader.image.url }}"
+                                                alt="{{ leader.name }}"
+                                                loading="lazy">
+
+                                        {% else %}
+
+                                            <div class="leader-placeholder">
+                                                MBB
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <div class="leader-overlay"></div>
+
+
+                                        <!-- NUMBER -->
+
+                                        <span class="leader-index">
+
+                                            {% if forloop.counter < 10 %}
+                                                0{{ forloop.counter }}
+                                            {% else %}
+                                                {{ forloop.counter }}
+                                            {% endif %}
+
+                                        </span>
+
+
+                                        <!-- NORMAL CONTENT -->
+
+                                        <div class="leader-basic">
+
+                                            <span class="leader-role">
+                                                {{ leader.role }}
+                                            </span>
+
+                                            <h3>
+                                                {{ leader.name }}
+                                            </h3>
+
+                                        </div>
+
+
+                                        <!-- HOVER CONTENT -->
+
+                                        <div class="leader-details">
+
+                                            <span class="leader-role">
+                                                {{ leader.role }}
+                                            </span>
+
+                                            <h3>
+                                                {{ leader.name }}
+                                            </h3>
+
+
+                                            {% if leader.description %}
+
+                                                <p>
+                                                    {{ leader.description|truncatewords:40 }}
+                                                </p>
+
+                                            {% endif %}
+
+
+                                            <span class="leader-accent-line"></span>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                                {% endfor %}
+
+
+                            </div>
+
+                        </div>
+
+                        {% empty %}
+
+                            <div class="showcase-empty">
+                                No active leaders available.
+                            </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= CONTROLS ================= -->
+
+                {% if leaders_slides|length > 1 %}
+
+                <div class="carousel-controls">
+
+
+                    <!-- PREVIOUS -->
+
+                    <button
+                        class="carousel-arrow carousel-prev"
+                        type="button"
+                        data-carousel-prev
+                        aria-label="Previous leaders">
+
+                        <span>←</span>
+
+                    </button>
+
+
+
+                    <!-- DOTS -->
+
+                    <div class="carousel-dots">
+
+                        {% for slide in leaders_slides %}
+
+                            <button
+                                class="carousel-dot {% if forloop.first %}active{% endif %}"
+                                type="button"
+                                data-carousel-dot="{{ forloop.counter0 }}"
+                                aria-label="Go to leaders slide {{ forloop.counter }}">
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+
+
+                    <!-- COUNTER -->
+
+                    <div class="carousel-counter">
+
+                        <span data-current-slide>01</span>
+
+                        <span class="counter-line"></span>
+
+                        <span>
+                            {% if leaders_slides|length < 10 %}
+                                0{{ leaders_slides|length }}
+                            {% else %}
+                                {{ leaders_slides|length }}
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- NEXT -->
+
+                    <button
+                        class="carousel-arrow carousel-next"
+                        type="button"
+                        data-carousel-next
+                        aria-label="Next leaders">
+
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =====================================================
+             02 — OUR TEAM
+        ====================================================== -->
+
+        {% if team_section %}
+
+        <div
+            class="showcase-panel {% if not leaders_section %}active{% endif %}"
+            data-showcase-panel="team">
+
+
+            <!-- ================= HEADING ================= -->
+
+            <header class="showcase-heading">
+
+                {% if team_section.eyebrow %}
+                    <div class="showcase-eyebrow">
+                        {{ team_section.eyebrow }}
+                    </div>
+                {% endif %}
+
+
+                <h2 class="showcase-title">
+
+                    {{ team_section.title }}
+
+                    {% if team_section.highlight_title %}
+                        <span>
+                            {{ team_section.highlight_title }}
+                        </span>
+                    {% endif %}
+
+                </h2>
+
+
+                {% if team_section.description %}
+                    <p class="showcase-description">
+                        {{ team_section.description }}
+                    </p>
+                {% endif %}
+
+            </header>
+
+
+
+            <!-- ================= TEAM CAROUSEL ================= -->
+
+            <div
+                class="premium-carousel team-carousel"
+                data-carousel
+                data-autoplay="true"
+                data-interval="7000">
+
+
+                <div class="carousel-viewport">
+
+                    <div class="carousel-track">
+
+
+                        {% for team in team_slides %}
+
+                        <div
+                            class="carousel-slide team-slide {% if forloop.first %}active{% endif %}"
+                            data-slide>
+
+
+                            <article class="team-feature">
+
+
+                                <!-- IMAGE -->
+
+                                <div class="team-feature-image">
+
+                                    {% if team.image %}
+
+                                        <img
+                                            src="{{ team.image.url }}"
+                                            alt="{{ team.title }}"
+                                            loading="lazy">
+
+                                    {% else %}
+
+                                        <div class="team-placeholder">
+                                            MBB TEAM
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <div class="team-feature-overlay"></div>
+
+
+                                    <span class="team-slide-number">
+
+                                        {% if forloop.counter < 10 %}
+                                            0{{ forloop.counter }}
+                                        {% else %}
+                                            {{ forloop.counter }}
+                                        {% endif %}
+
+                                    </span>
+
+
+                                    <!-- CONTENT OVER IMAGE -->
+
+                                    <div class="team-feature-content">
+
+
+                                        {% if team.subtitle %}
+
+                                            <span class="team-subtitle">
+                                                {{ team.subtitle }}
+                                            </span>
+
+                                        {% endif %}
+
+
+                                        <h3>
+                                            {{ team.title }}
+                                        </h3>
+
+
+                                        {% if team.description %}
+
+                                            <p>
+                                                {{ team.description }}
+                                            </p>
+
+                                        {% endif %}
+
+
+                                        <span class="team-accent-line"></span>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+
+                        {% empty %}
+
+                            <div class="showcase-empty">
+                                No active team photos available.
+                            </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= CONTROLS ================= -->
+
+                {% if team_slides|length > 1 %}
+
+                <div class="carousel-controls">
+
+
+                    <button
+                        class="carousel-arrow carousel-prev"
+                        type="button"
+                        data-carousel-prev
+                        aria-label="Previous team">
+
+                        <span>←</span>
+
+                    </button>
+
+
+                    <div class="carousel-dots">
+
+                        {% for team in team_slides %}
+
+                            <button
+                                class="carousel-dot {% if forloop.first %}active{% endif %}"
+                                type="button"
+                                data-carousel-dot="{{ forloop.counter0 }}"
+                                aria-label="Go to team slide {{ forloop.counter }}">
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="carousel-counter">
+
+                        <span data-current-slide>01</span>
+
+                        <span class="counter-line"></span>
+
+                        <span>
+
+                            {% if team_slides|length < 10 %}
+                                0{{ team_slides|length }}
+                            {% else %}
+                                {{ team_slides|length }}
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="carousel-arrow carousel-next"
+                        type="button"
+                        data-carousel-next
+                        aria-label="Next team">
+
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =====================================================
+             03 — OUR WORKPLACE
+        ====================================================== -->
+
+        {% if workplace_section %}
+
+        <div
+            class="showcase-panel {% if not leaders_section and not team_section %}active{% endif %}"
+            data-showcase-panel="workplace">
+
+
+            <!-- ================= HEADING ================= -->
+
+            <header class="showcase-heading">
+
+                {% if workplace_section.eyebrow %}
+                    <div class="showcase-eyebrow">
+                        {{ workplace_section.eyebrow }}
+                    </div>
+                {% endif %}
+
+
+                <h2 class="showcase-title">
+
+                    {{ workplace_section.title }}
+
+                    {% if workplace_section.highlight_title %}
+                        <span>
+                            {{ workplace_section.highlight_title }}
+                        </span>
+                    {% endif %}
+
+                </h2>
+
+
+                {% if workplace_section.description %}
+                    <p class="showcase-description">
+                        {{ workplace_section.description }}
+                    </p>
+                {% endif %}
+
+            </header>
+
+
+
+            <!-- ================= WORKPLACE CAROUSEL ================= -->
+
+            <div
+                class="premium-carousel workplace-carousel"
+                data-carousel
+                data-autoplay="true"
+                data-interval="7500">
+
+
+                <div class="carousel-viewport">
+
+                    <div class="carousel-track">
+
+
+                        {% for slide in workplace_slides %}
+
+                        <div
+                            class="carousel-slide workplace-slide {% if forloop.first %}active{% endif %}"
+                            data-slide>
+
+
+                            <div class="workplace-layout">
+
+
+                                {% for workplace in slide %}
+
+
+                                    <!-- ==================================
+                                         FIRST IMAGE = LARGE
+                                    =================================== -->
+
+                                    {% if forloop.first %}
+
+                                    <article class="workplace-main-card">
+
+                                        <div class="workplace-image">
+
+                                            {% if workplace.image %}
+
+                                                <img
+                                                    src="{{ workplace.image.url }}"
+                                                    alt="{{ workplace.title|default:'MBB Workplace' }}"
+                                                    loading="lazy">
+
+                                            {% else %}
+
+                                                <div class="workplace-placeholder">
+                                                    MBB
+                                                </div>
+
+                                            {% endif %}
+
+
+                                            <div class="workplace-overlay"></div>
+
+
+                                            <span class="workplace-index">
+                                                01
+                                            </span>
+
+
+                                            <div class="workplace-content">
+
+                                                {% if workplace.title %}
+                                                    <h3>
+                                                        {{ workplace.title }}
+                                                    </h3>
+                                                {% endif %}
+
+
+                                                {% if workplace.description %}
+                                                    <p>
+                                                        {{ workplace.description }}
+                                                    </p>
+                                                {% endif %}
+
+                                            </div>
+
+                                        </div>
+
+                                    </article>
+
+
+
+                                    <!-- ==================================
+                                         REMAINING 4 = SMALL
+                                    =================================== -->
+
+                                    {% else %}
+
+                                    <article class="workplace-small-card">
+
+                                        <div class="workplace-image">
+
+                                            {% if workplace.image %}
+
+                                                <img
+                                                    src="{{ workplace.image.url }}"
+                                                    alt="{{ workplace.title|default:'MBB Workplace' }}"
+                                                    loading="lazy">
+
+                                            {% else %}
+
+                                                <div class="workplace-placeholder">
+                                                    MBB
+                                                </div>
+
+                                            {% endif %}
+
+
+                                            <div class="workplace-overlay"></div>
+
+
+                                            <span class="workplace-index">
+
+                                                {% if forloop.counter < 10 %}
+                                                    0{{ forloop.counter }}
+                                                {% else %}
+                                                    {{ forloop.counter }}
+                                                {% endif %}
+
+                                            </span>
+
+
+                                            <div class="workplace-content">
+
+                                                {% if workplace.title %}
+
+                                                    <h3>
+                                                        {{ workplace.title }}
+                                                    </h3>
+
+                                                {% endif %}
+
+                                            </div>
+
+                                        </div>
+
+                                    </article>
+
+                                    {% endif %}
+
+
+                                {% endfor %}
+
+
+                            </div>
+
+                        </div>
+
+
+                        {% empty %}
+
+                            <div class="showcase-empty">
+                                No active workplace photos available.
+                            </div>
+
+                        {% endfor %}
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= CONTROLS ================= -->
+
+                {% if workplace_slides|length > 1 %}
+
+                <div class="carousel-controls">
+
+
+                    <button
+                        class="carousel-arrow carousel-prev"
+                        type="button"
+                        data-carousel-prev
+                        aria-label="Previous workplace">
+
+                        <span>←</span>
+
+                    </button>
+
+
+                    <div class="carousel-dots">
+
+                        {% for slide in workplace_slides %}
+
+                            <button
+                                class="carousel-dot {% if forloop.first %}active{% endif %}"
+                                type="button"
+                                data-carousel-dot="{{ forloop.counter0 }}"
+                                aria-label="Go to workplace slide {{ forloop.counter }}">
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="carousel-counter">
+
+                        <span data-current-slide>01</span>
+
+                        <span class="counter-line"></span>
+
+                        <span>
+
+                            {% if workplace_slides|length < 10 %}
+                                0{{ workplace_slides|length }}
+                            {% else %}
+                                {{ workplace_slides|length }}
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="carousel-arrow carousel-next"
+                        type="button"
+                        data-carousel-next
+                        aria-label="Next workplace">
+
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</section>

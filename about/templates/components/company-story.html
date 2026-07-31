@@ -1,0 +1,117 @@
+{% load static %}
+
+<section id="company-story">
+
+    <div class="company-container">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="company-left reveal">
+
+            <span class="company-tag">
+                OUR STORY
+            </span>
+
+            <h2 class="company-heading">
+
+                {% if company_story %}
+
+                    {{ company_story.title }}
+
+                {% else %}
+
+                    Crafting Timeless
+                    Furniture
+                    For Modern Living
+
+                {% endif %}
+
+            </h2>
+
+            <p class="company-description">
+
+                {% if company_story %}
+
+                    {{ company_story.description }}
+
+                {% else %}
+
+                    At MBB Furniture, we believe every space tells a
+                    story. From luxury residences to premium commercial
+                    interiors, our focus has always been exceptional
+                    craftsmanship, thoughtful design and lasting quality.
+                    Every project is carefully planned, handcrafted and
+                    delivered with attention to every detail.
+
+                {% endif %}
+
+            </p>
+
+            <div class="company-actions">
+
+                <a href="" class="btn-primary">
+                    Explore Services
+                </a>
+
+                <a href="#projects" class="btn-outline">
+                    View Projects
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="company-right reveal">
+
+            <div class="company-image-wrapper">
+
+                {% if company_story and company_story.image %}
+
+                    <img
+                        src="{{ company_story.image.url }}"
+                        alt="{{ company_story.title }}"
+                        class="company-image"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'about/images/company-story.jpg' %}"
+                        alt="Company Story"
+                        class="company-image"
+                    >
+
+                {% endif %}
+
+                <div class="experience-card">
+
+                    <h3>
+
+                        {% if company_story %}
+
+                            {{ company_story.experience_years }}
+
+                        {% else %}
+
+                            20+
+
+                        {% endif %}
+
+                    </h3>
+
+                    <p>
+                        Years of
+                        Craftsmanship
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
